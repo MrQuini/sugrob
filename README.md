@@ -2,6 +2,8 @@
 
 Лендинг магазина стритвир-одежды SUGROB: бетонная база, холодный синий, один кислотный акцент, плакатная типографика. Сделан без сборки: чистый HTML и CSS в одном файле на страницу.
 
+Живая версия: https://mrquini.github.io/sugrob/
+
 - Лендинг: [index.html](index.html)
 - Страница стилей: [styleguide.html](styleguide.html)
 - Два варианта карточки товара: [variants.html](variants.html)
