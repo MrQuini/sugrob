@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUGROB — два варианта карточки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Onest:wght@400;500;600&family=Handjet:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#D4D8CD; --zone:#C2C8BC; --ice:#B5C6D2; --surface:#FFFFFF;
+    --ink:#0C0C0C; --line:#AFB5AA; --acid:#CCFF00; --acid-h:#B4E300; --error:#C0281C;
+    --fd:"Unbounded",system-ui,sans-serif; --ft:"Onest",system-ui,sans-serif; --fa:"Handjet",monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ft);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{display:block}
+  .wrap{width:min(1640px,100% - 48px);margin-inline:auto}
+  .sec{padding:96px 0 110px}
+  .sec + .sec{border-top:0}
+
+  .head{display:flex;gap:56px;align-items:flex-end;flex-wrap:wrap;margin-bottom:56px}
+  .head h1{font-family:var(--fd);font-weight:900;font-size:clamp(44px,6vw,104px);line-height:.88;letter-spacing:-.035em;text-transform:uppercase;margin:0}
+  .head p{max-width:52ch;margin:0 0 6px;font-size:17px}
+
+  .tag-a,.tag-b{display:inline-block;font-family:var(--fa);font-weight:700;font-size:40px;line-height:1;background:var(--ink);color:var(--acid);padding:6px 14px 2px;margin-bottom:20px}
+
+  /* ——— вариант A: вырезанный товар на бетоне ——— */
+  .gridA{display:grid;grid-template-columns:repeat(3,1fr);gap:56px 40px}
+  .cardA .ph{height:440px;display:flex;align-items:center;justify-content:center}
+  .cardA .ph img{max-width:88%;max-height:100%;width:auto;height:auto;filter:drop-shadow(0 26px 24px rgba(12,12,12,.16))}
+  .cardA h3{font-family:var(--fd);font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;margin:18px 0 4px}
+  .cardA .sub{font-size:14px;margin:0 0 14px}
+  .rowp{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+  .price{font-family:var(--fa);font-weight:700;font-size:36px;line-height:.9;letter-spacing:.01em}
+  .sizes{display:flex;gap:6px}
+  .sizes span{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:30px;padding:0 8px;border:1.5px solid var(--line);border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase}
+  .btn-patch{
+    display:inline-flex;align-items:center;gap:10px;background:none;border:2px solid var(--ink);color:var(--ink);
+    font-family:var(--ft);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+    padding:13px 22px;cursor:pointer;position:relative;transition:background .12s,color .12s;
+    box-shadow:inset 0 0 0 3px var(--paper)
+  }
+  .btn-patch:hover{background:var(--ink);color:var(--acid);box-shadow:inset 0 0 0 3px var(--ink)}
+  .btn-patch:focus-visible{outline:3px solid var(--acid);outline-offset:3px}
+
+  /* ——— вариант B: товар в среде ——— */
+  .gridB{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .cardB{background:var(--surface);position:relative;overflow:hidden}
+  .cardB .shot{aspect-ratio:4/5;overflow:hidden;background:var(--zone)}
+  .cardB .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+  .cardB:hover .shot img{transform:scale(1.03)}
+  .plate{position:absolute;left:0;right:0;bottom:0;background:var(--surface);padding:16px 16px 14px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .plate h3{font-family:var(--fd);font-weight:800;font-size:16px;line-height:1.1;text-transform:uppercase;letter-spacing:-.01em;margin:0 0 3px}
+  .plate .sub{font-size:12.5px;margin:0;line-height:1.3}
+  .plate .price{font-size:28px;flex:0 0 auto}
+  .btn-arrow{width:46px;height:46px;flex:0 0 auto;background:var(--acid);border:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .12s}
+  .btn-arrow:hover{background:var(--acid-h)}
+  .btn-arrow:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  .btn-arrow svg{width:20px;height:20px;stroke:var(--ink);stroke-width:2.2;fill:none}
+  .cardB .note{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--surface);font-family:var(--fa);font-weight:700;font-size:22px;line-height:1;padding:5px 10px 2px}
+
+  /* ——— разбор ——— */
+  .cmp{background:var(--ink);color:var(--surface);padding:88px 0 96px}
+  .cmp h2{font-family:var(--fd);font-weight:900;font-size:clamp(34px,4vw,64px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 40px;max-width:20ch}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:64px;max-width:1180px}
+  .cols h3{font-family:var(--fa);font-weight:700;font-size:40px;line-height:1;color:var(--acid);margin:0 0 18px;letter-spacing:.01em}
+  .cols ul{list-style:none;padding:0;margin:0}
+  .cols li{position:relative;padding-left:22px;margin-bottom:12px;font-size:16px;line-height:1.5}
+  .cols li::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;background:var(--acid)}
+  .verdict{margin-top:56px;padding-top:28px;max-width:70ch;font-size:17px}
+
+  .foot{padding:48px 0 72px;font-size:14px;max-width:80ch}
+
+  @media (max-width:1100px){
+    .gridA,.gridB{grid-template-columns:1fr 1fr}
+    .cols{grid-template-columns:1fr;gap:40px}
+  }
+  @media (max-width:720px){
+    .gridA,.gridB{grid-template-columns:1fr}
+    .sec{padding:64px 0 72px}
+    .cardA .ph{height:360px}
+  }
+</style>
+</head>
+<body>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head">
+      <h1>Две<br>карточки</h1>
+      <p>Один товар, один текст, одни цены. Разница только в том, что делать с фоном снимка. Смотреть подряд, а не по отдельности — так видно, что ведёт взгляд: вещь или кадр.</p>
+    </div>
+
+    <div class="tag-a">вариант A</div>
+    <p style="max-width:58ch;margin:0 0 44px;font-size:16px">Товар вырезан и стоит прямо на бетоне. Ничего не обрамляет — значит, всё держится на силуэте и подписи.</p>
+
+    <div class="gridA">
+      <article class="cardA">
+        <div class="ph"><img src="photo/p-hoodie.png" alt="Худи, вырезано на бетон"></div>
+        <h3>Худи 360</h3>
+        <p class="sub">серо-зелёный, оверсайз</p>
+        <div class="rowp">
+          <span class="price">8 900 ₽</span>
+          <div class="sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+        </div>
+        <button class="btn-patch">в корзину</button>
+      </article>
+
+      <article class="cardA">
+        <div class="ph"><img src="photo/p-beanie.png" alt="Шапка, вырезано на бетон"></div>
+        <h3>Шапка «Сугроб»</h3>
+        <p class="sub">чёрная, крупная вязка</p>
+        <div class="rowp">
+          <span class="price">2 400 ₽</span>
+          <div class="sizes"><span>one size</span></div>
+        </div>
+        <button class="btn-patch">в корзину</button>
+      </article>
+
+      <article class="cardA">
+        <div class="ph"><img src="photo/p-knit-hood.png" alt="Капюшон-балаклава, вырезано на бетон"></div>
+        <h3>Капюшон «Наст»</h3>
+        <p class="sub">коричневый, вязка с молнией</p>
+        <div class="rowp">
+          <span class="price">5 600 ₽</span>
+          <div class="sizes"><span>one size</span></div>
+        </div>
+        <button class="btn-patch">в корзину</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background:var(--zone)">
+  <div class="wrap">
+    <div class="tag-b">вариант B</div>
+    <p style="max-width:58ch;margin:0 0 44px;font-size:16px">Кадр остаётся как снят: улица, свет, человек. Вещь показывает, как её носят, а не как её хранят.</p>
+
+    <div class="gridB">
+      <article class="cardB">
+        <div class="shot"><img src="photo/b-hoodie.jpg" alt="Худи на человеке, серый фон"></div>
+        <div class="plate">
+          <div>
+            <h3>Худи 360</h3>
+            <p class="sub">светло-серый, оверсайз</p>
+          </div>
+          <span class="price">8 900 ₽</span>
+          <button class="btn-arrow" aria-label="Купить">
+            <svg viewBox="0 0 24 24"><path d="M5 19L19 5M19 5H8M19 5v11"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="cardB">
+        <div class="shot"><img src="photo/b-beanie.jpg" alt="Шапка на человеке, взгляд через плечо"></div>
+        <div class="plate">
+          <div>
+            <h3>Шапка «Сугроб»</h3>
+            <p class="sub">бордовая, вязка</p>
+          </div>
+          <span class="price">2 400 ₽</span>
+          <button class="btn-arrow" aria-label="Купить">
+            <svg viewBox="0 0 24 24"><path d="M5 19L19 5M19 5H8M19 5v11"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <article class="cardB">
+        <div class="shot"><img src="photo/b-knit-hood.jpg" alt="Капюшон-балаклава на человеке, снег"></div>
+        <div class="plate">
+          <div>
+            <h3>Капюшон «Наст»</h3>
+            <p class="sub">кремовый, вязка</p>
+          </div>
+          <span class="price">5 600 ₽</span>
+          <button class="btn-arrow" aria-label="Купить">
+            <svg viewBox="0 0 24 24"><path d="M5 19L19 5M19 5H8M19 5v11"/></svg>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cmp">
+  <div class="wrap">
+    <h2>Что каждый вариант даёт</h2>
+    <div class="cols">
+      <div>
+        <h3>вариант A</h3>
+        <ul>
+          <li>Вещь читается целиком: крой, длина, посадка. Это то, за чем приходят в карточку.</li>
+          <li>Размеры и цена стоят рядом с товаром, а не поверх него — ничего не перекрыто.</li>
+          <li>Один снимок годится на все цвета: меняется только заливка, фон остаётся.</li>
+          <li>Минус: на бетоне восемь вырезок подряд превращаются в каталог. Стритвир от этого становится магазином.</li>
+          <li>Минус: вырезка на живой фотографии всегда врёт по краю — ворс, волосы, шнурки.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>вариант B</h3>
+        <ul>
+          <li>Сразу видно, как вещь сидит на человеке и в каком она мире. Это и продаёт бренд, а не только товар.</li>
+          <li>Фото работает фоном для подписи: не нужна плашка, не нужен второй кадр.</li>
+          <li>Снимать проще: одна съёмка на улице вместо студии и вырезки.</li>
+          <li>Минус: цена и размеры поверх кадра — приходится ставить плашку, и она закрывает низ фото.</li>
+          <li>Минус: на трёх разных людях коллекция выглядит как три разных бренда, если не держать свет и цвет.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="verdict"><b>Мой выбор — B, но не в чистом виде.</b> Первый экран и блок «как носить» — только B: там продаёт мир. А в коллекции, где человек выбирает размер, нужен A, иначе он не поймёт, что покупает. Смешать так: коллекция — вырезка на бетоне, лукбук и первый экран — в среде. Тогда ни одна часть не повторяет другую.</p>
+  </div>
+</section>
+
+<div class="wrap foot">
+  <p>Фото — заглушки из Pinterest, не наша съёмка. Логотипы чужих брендов с товарных кадров убраны, фон вырезан. Для публикации нужна своя съёмка или лицензия.</p>
+</div>
+
+</body>
+</html>

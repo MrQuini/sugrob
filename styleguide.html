@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUGROB — страница стилей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800;900&family=Onest:wght@400;500;600&family=Handjet:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#D4D8CD;
+    --surface:#FFFFFF;
+    --ink:#0C0C0C;
+    --line:#AFB5AA;
+    --acid:#CCFF00;
+    --acid-hover:#B4E300;
+    --acid-ink:#0C0C0C;
+    --zone:#C2C8BC;
+    --ice:#B5C6D2;
+    --error:#C0281C;
+    --r-0:0px;
+    --r-full:999px;
+    --f-display:"Unbounded",system-ui,sans-serif;
+    --f-text:"Onest",system-ui,sans-serif;
+    --f-accent:"Handjet","Press Start 2P",system-ui,sans-serif;
+    --wrap:1640px;
+    --pad:24px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--f-text);font-size:16px;line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(var(--wrap),100% - var(--pad)*2);margin-inline:auto}
+
+  /* ---------- top bar ---------- */
+  .top{
+    position:sticky;top:0;z-index:10;background:var(--paper);
+    border-bottom:1px solid var(--ink);
+  }
+  .top .wrap{display:flex;align-items:center;gap:24px;height:64px}
+  .mark{font-family:var(--f-display);font-weight:900;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+  .mark span{display:inline-block;width:6px;height:6px;background:var(--acid);margin-left:2px;vertical-align:super}
+  .top nav{margin-left:auto;display:flex;gap:16px;flex-wrap:wrap}
+  .top nav a{font-size:12.5px;text-decoration:none;color:var(--ink)}
+  .top nav a:hover{text-decoration:underline;text-underline-offset:4px}
+  .top .ver{font-size:12px;color:var(--ink);white-space:nowrap}
+
+  /* ---------- cover ---------- */
+  .cover{padding:96px 0 72px}
+  h1.display{
+    font-family:var(--f-display);font-weight:900;text-transform:uppercase;
+    font-size:clamp(56px,9vw,132px);line-height:.92;letter-spacing:-.03em;
+    margin:0;max-width:14ch;
+  }
+  h1.display em{font-style:normal;background:var(--acid);padding:0 .06em}
+  .cover p{max-width:62ch;margin:24px 0 0;font-size:18px;color:var(--ink)}
+  .cover .meta{display:flex;gap:32px;flex-wrap:wrap;margin-top:40px;font-size:13px;color:var(--ink)}
+  .cover .meta b{display:block;color:var(--ink);font-weight:600}
+
+  /* ---------- section ---------- */
+  section{padding:120px 0}
+  section:nth-of-type(odd){background:var(--zone)}
+  section#photo{background:var(--ice)}
+  .sec-head{margin-bottom:48px}
+  h2{
+    font-family:var(--f-display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(32px,4.2vw,56px);line-height:1;letter-spacing:-.02em;margin:0;
+  }
+  .sec-head p{max-width:58ch;margin:14px 0 0;color:var(--ink);font-size:15px;line-height:1.5}
+  h3{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2;margin:0 0 16px}
+  .note{font-size:14px;line-height:1.5;color:var(--ink);max-width:62ch}
+
+  /* ---------- palette ---------- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;background:var(--paper);padding:24px}
+  .sw .chip{height:132px;display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:600;
+    outline:1px solid rgba(12,12,12,.18);outline-offset:-1px}
+  .sw .info{padding:12px;background:transparent}
+  .sw code{display:block;font-family:ui-monospace,monospace;font-size:13px}
+  .sw small{color:var(--ink);font-size:12px}
+
+  /* ---------- type ---------- */
+  .type-row{display:grid;grid-template-columns:160px 1fr;gap:24px;padding:28px 0;align-items:baseline}
+  .type-row .t{font-size:12px;color:var(--ink);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .t-h1{font-family:var(--f-display);font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,88px);line-height:.94;letter-spacing:-.03em}
+  .t-h2{font-family:var(--f-display);font-weight:800;text-transform:uppercase;font-size:clamp(28px,3.4vw,48px);line-height:1;letter-spacing:-.02em}
+  .t-h3{font-family:var(--f-display);font-weight:700;font-size:24px;line-height:1.2}
+  .t-body{font-size:16px;line-height:1.55;max-width:62ch}
+  .t-label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+  .t-acc-lg{font-family:var(--f-accent);font-size:96px;font-weight:700;letter-spacing:.01em;line-height:.95}
+  .t-acc-md{font-family:var(--f-accent);font-size:40px;font-weight:600;letter-spacing:.03em;line-height:1}
+
+  /* ---------- grid demo ---------- */
+  .griddemo{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;height:120px}
+  .griddemo span{background:var(--acid);opacity:.5}
+  .griddemo span:nth-child(even){opacity:.25}
+  .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-top:24px}
+  .metrics div{background:var(--surface);padding:16px}
+  .metrics b{display:block;font-family:var(--f-accent);font-size:36px;font-weight:600;line-height:1}
+  .metrics small{color:var(--ink);font-size:12px}
+
+  /* ---------- buttons ---------- */
+  .btns{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+  .btn{
+    position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+    height:56px;padding:0 30px;border:2px solid var(--ink);border-radius:0;
+    font-family:var(--f-display);font-size:14px;font-weight:800;text-transform:uppercase;
+    letter-spacing:.03em;cursor:pointer;text-decoration:none;
+    transition:transform .14s cubic-bezier(.2,0,0,1),box-shadow .14s cubic-bezier(.2,0,0,1),background-color .14s,color .14s;
+  }
+  /* A. штамп — главное действие: кислотная плашка, жёсткий офсет как сдвиг краски */
+  .btn-stamp{background:var(--acid);color:var(--acid-ink);box-shadow:6px 6px 0 var(--ink)}
+  .btn-stamp:hover,.btn-stamp.is-hover{background:var(--acid-hover);transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+  .btn-stamp:active{transform:translate(5px,5px);box-shadow:1px 1px 0 var(--ink)}
+
+  /* B. бирка — покупка: чёрная, с пробитым отверстием и срезанным углом */
+  .btn-tag{
+    background:var(--ink);color:var(--paper);padding-left:54px;border-color:var(--ink);
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 20px),calc(100% - 20px) 100%,0 100%);
+  }
+  .btn-tag::before{
+    content:"";position:absolute;left:18px;top:50%;width:10px;height:10px;border-radius:50%;
+    background:var(--paper);transform:translateY(-50%);
+  }
+  .btn-tag:hover,.btn-tag.is-hover{background:var(--acid);color:var(--ink)}
+  .btn-tag:hover::before,.btn-tag.is-hover::before{background:var(--ink)}
+  .btn-tag:focus-visible,.btn-tag.focus{outline:none;box-shadow:inset 0 0 0 3px var(--paper)}
+
+  /* C. нашивка — второй по важности путь: прошитый контур внутри рамки */
+  .btn-patch{background:var(--surface);color:var(--ink);
+    box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5px var(--ink)}
+  .btn-patch:hover{background:var(--acid);box-shadow:inset 0 0 0 4px var(--acid),inset 0 0 0 5px var(--ink)}
+
+  /* D. стрелка — третичное действие: без рамки, полоса-маркер под текстом */
+  .btn-arrow{border:0;background:transparent;color:var(--ink);height:auto;padding:0 0 8px;white-space:nowrap;
+    box-shadow:inset 0 -2px 0 var(--ink)}
+  .btn-arrow::after{content:"→";font-family:var(--f-text);font-size:18px;
+    transition:transform .14s cubic-bezier(.2,0,0,1)}
+  .btn-arrow:hover{box-shadow:inset 0 -7px 0 var(--acid)}
+  .btn-arrow:hover::after{transform:translateX(6px)}
+
+  /* E. полоса — широкое действие: текст слева, кислотный блок со стрелкой справа */
+  .btn-bar{width:100%;justify-content:flex-start;background:var(--ink);color:var(--paper);padding-right:76px}
+  .btn-bar::after{
+    content:"→";position:absolute;right:0;top:-2px;width:56px;height:calc(100% + 4px);
+    display:grid;place-items:center;background:var(--acid);color:var(--ink);
+    font-family:var(--f-text);font-size:20px;
+  }
+  .btn-bar:hover{background:#1B1B1B}
+  .btn-bar:hover::after{background:var(--acid-hover)}
+
+  .btn:focus-visible,.btn.focus{outline:2px solid var(--ink);outline-offset:3px}
+  .btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+
+  /* витрина и состояния */
+  .btn-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+  .btn-cell{background:var(--surface);padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .btn-cell.wide{grid-column:1/-1}
+  .btn-cell>span{font-size:13px;line-height:1.35}
+  .btn-cell>span b{font-weight:600}
+  .btn-states{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+  .btn-states>div{background:var(--surface);padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+  .btn-states>div>span{font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+  .spinner{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- icons ---------- */
+  .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
+  .icon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+  .icon-cell{background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:16px}
+  .icon-cell .row{display:flex;align-items:center;gap:16px}
+  .icon-cell .ic{width:32px;height:32px}
+  .icon-cell code{font-family:ui-monospace,monospace;font-size:12px}
+  .icon-cell small{font-size:13px;line-height:1.4}
+  .icon-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:16px}
+  .icon-box{background:var(--surface);padding:22px;display:flex;flex-direction:column;align-items:center;gap:12px;font-size:12px;text-align:center}
+  .icon-box .ic{width:40px;height:40px}
+  .icon-box.on-acid{background:var(--acid)}
+  .icon-box.on-ink{background:var(--ink);color:var(--paper)}
+  .icon-box .svc-box{width:52px;height:52px;display:grid;place-items:center;background:var(--ink);color:var(--paper)}
+  .icon-box .svc-box .ic{width:26px;height:26px}
+
+  /* ---------- fields ---------- */
+  .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;max-width:900px}
+  .field label{display:block;font-size:13px;color:var(--ink);margin-bottom:8px}
+  .field input{
+    width:100%;height:48px;padding:0 16px;background:var(--surface);
+    border:1px solid var(--line);border-radius:var(--r-0);
+    font-family:var(--f-text);font-size:16px;color:var(--ink);
+  }
+  .field input::placeholder{color:#6B7268}
+  .field input:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .field.err input{border-color:var(--error);box-shadow:inset 0 0 0 1px var(--error)}
+  .field .msg{font-size:13px;margin-top:8px;color:var(--ink)}
+  .field.err .msg{color:var(--error)}
+  .field.dis input{opacity:.5;background:var(--paper)}
+
+  /* ---------- tags ---------- */
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:var(--r-full);
+    border:1px solid var(--line);font-size:13px;background:var(--surface)}
+  .tag-acid{background:var(--acid);border-color:var(--acid);font-weight:600}
+  .tag-ink{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  /* ---------- product card ---------- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .card{background:var(--surface);display:flex;flex-direction:column}
+  .ph{position:relative;background:#D9DEDA;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ph span{font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+  .ph-45{aspect-ratio:4/5}
+  .ph-34{aspect-ratio:3/4}
+  .ph-32{aspect-ratio:3/2}
+  .card .body{padding:16px;display:flex;flex-direction:column;gap:6px}
+  .card .name{font-weight:600}
+  .card .price{font-family:var(--f-accent);font-weight:700;font-size:28px;letter-spacing:.02em}
+  .card .meta{font-size:13px;color:var(--ink)}
+  .sizes{display:flex;gap:6px;margin-top:8px}
+  .sizes span{min-width:32px;height:32px;padding:0 6px;display:grid;place-items:center;border:1px solid var(--line);font-size:12px}
+  .sizes span.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .caption{font-size:13px;line-height:1.45;color:var(--ink);margin-top:10px;max-width:70ch}
+  .caption code{font-family:ui-monospace,monospace;font-size:11px}
+
+  /* caption variants */
+  .cap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .cap-opt{border-top:2px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+  .cap-opt h4{font-family:var(--f-display);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:0}
+  .cap-a{font-size:15px;line-height:1.5;margin:0;max-width:34ch}
+  .cap-b{font-size:13px;line-height:1.4;font-weight:500;margin:0;max-width:38ch}
+  .cap-c{font-size:20px;line-height:1.4;margin:0;max-width:30ch}
+  .cap-d{font-size:15px;line-height:1.5;margin:0;max-width:34ch}
+  .cap-d b{font-weight:600}
+  .cap-e{font-size:13px;line-height:1.4;margin:0;background:var(--acid);padding:10px 12px;align-self:flex-start;max-width:38ch}
+  .cap-spec{font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-top:auto}
+
+  /* ---------- dark ---------- */
+  section.dark{background:var(--ink);color:var(--paper)}
+  .dark .sec-head p,.dark .note{color:var(--paper)}
+  .manifest{font-family:var(--f-display);font-weight:800;text-transform:uppercase;
+    font-size:clamp(32px,4.6vw,64px);line-height:1;letter-spacing:-.02em;max-width:18ch;margin:0}
+  .manifest mark{background:var(--acid);color:var(--ink);padding:0 .06em}
+  .dark .btn-arrow{color:var(--paper);box-shadow:inset 0 -2px 0 var(--paper)}
+  .dark .btn-arrow:hover{box-shadow:inset 0 -7px 0 var(--acid)}
+  .dark .btn-stamp{box-shadow:6px 6px 0 var(--paper)}
+  .dark .btn-stamp:hover{box-shadow:8px 8px 0 var(--paper)}
+
+  /* ---------- do/dont ---------- */
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .list{margin:0;padding:0;list-style:none}
+  .list li{padding:10px 0;font-size:15px}
+  .list li::before{content:"—";margin-right:12px;color:var(--ink)}
+  .no li::before{content:"×";color:var(--error)}
+
+  footer{padding:64px 0;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
+
+  @media (max-width:900px){
+    :root{--pad:20px}
+    .type-row{grid-template-columns:1fr;gap:8px}
+    .cols2{grid-template-columns:1fr;gap:32px}
+    .top nav{display:none}
+    section{padding:64px 0}
+    .cover{padding:64px 0 48px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- набор иконок: сетка 24, штрих 2, квадратные концы, currentColor -->
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+  <symbol id="i-bag" viewBox="0 0 24 24">
+    <path d="M3 8h18v13H3z"/>
+    <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+  </symbol>
+  <symbol id="i-parcel" viewBox="0 0 24 24">
+    <path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z"/>
+    <path d="M3 7.5L12 12l9-4.5M12 12v9"/>
+  </symbol>
+  <symbol id="i-return" viewBox="0 0 24 24">
+    <path d="M14 4h6v16h-6"/>
+    <path d="M4 12h10"/>
+    <path d="M8 8l-4 4 4 4"/>
+  </symbol>
+  <symbol id="i-card" viewBox="0 0 24 24">
+    <path d="M2 5h20v14H2z"/>
+    <path d="M2 9h20"/>
+    <path d="M5 13h4v3H5z"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24">
+    <path d="M6 17h12v-2l-2-2v-3a4 4 0 0 0-8 0v3l-2 2z"/>
+    <path d="M10 20h4"/>
+  </symbol>
+  <symbol id="i-snow-off" viewBox="0 0 24 24">
+    <path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/>
+    <path d="M3 3l18 18"/>
+  </symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24">
+    <path d="M22 2L15 22l-4-9-9-4z"/>
+    <path d="M22 2L11 13"/>
+  </symbol>
+  <symbol id="i-vk" viewBox="0 0 24 24">
+    <path d="M2 5l4 10 4-10"/>
+    <path d="M15 5v10M15 10l5-5M15 10l5 5"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">SUGROB<span></span></a>
+    <nav>
+      <a href="#logo">Логотип</a>
+      <a href="#color">Цвет</a>
+      <a href="#type">Типографика</a>
+      <a href="#grid">Сетка</a>
+      <a href="#ui">Компоненты</a>
+      <a href="#icons">Иконки</a>
+      <a href="#photo">Фото</a>
+      <a href="#captions">Подписи</a>
+      <a href="#dark">Тёмный блок</a>
+    </nav>
+    <span class="ver">styleguide, v1, 04.12.2026</span>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="cover">
+    <h1 class="display">Улица,<br>а не <em>витрина</em></h1>
+    <p>Дизайн-система лендинга SUGROB: бетонная база, холодный синий и один кислотный акцент, плакатная типографика. Белыми остаются только карточки и поля. Всё, что ниже, — рабочее: шрифты, цвета, кнопки, поля и карточки уже в коде.</p>
+    <div class="meta">
+      <div><b>Аудитория</b>18–25, стритвир</div>
+      <div><b>Экран</b>компьютер, 1440+</div>
+      <div><b>Шрифты</b>Unbounded / Onest / Handjet</div>
+      <div><b>Акцент</b>#CCFF00</div>
+    </div>
+  </div>
+</div>
+
+<!-- 01 LOGO -->
+<section id="logo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Знак</h2>
+      <p>Словесный знак, без символа. Читается в 16 px, работает в один цвет. Кислотный квадрат — не часть лого, а акцент рядом с ним.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;align-items:end">
+      <div style="background:var(--surface);padding:32px">
+        <div style="font-family:var(--f-display);font-weight:900;font-size:56px;letter-spacing:-.03em;line-height:1">SUGROB</div>
+        <div class="caption">Основной, 56 px</div>
+      </div>
+      <div style="background:var(--surface);padding:24px">
+        <div style="font-family:var(--f-display);font-weight:900;font-size:24px;letter-spacing:-.02em;line-height:1">SUGROB</div>
+        <div class="caption">Шапка, 24 px</div>
+      </div>
+      <div style="background:var(--surface);padding:16px">
+        <div style="font-family:var(--f-display);font-weight:900;font-size:16px;letter-spacing:-.01em;line-height:1">SUGROB</div>
+        <div class="caption">Минимум, 16 px</div>
+      </div>
+      <div style="background:var(--ink);padding:32px">
+        <div style="font-family:var(--f-display);font-weight:900;font-size:56px;letter-spacing:-.03em;line-height:1;color:var(--paper)">SUGROB<span style="color:var(--acid)">.</span></div>
+        <div class="caption" style="color:var(--paper)">Инверсия, точка акцентом</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 COLOR -->
+<section id="color">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Палитра</h2>
+      <p>Один акцент, остальное — бетон и холодный синий. Белыми остаются только карточки и поля. Кислотный — только заливка и маркер, не цвет текста на светлом.</p>
+    </div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#D4D8CD">paper</div><div class="info"><code>#D4D8CD</code><small>фон страницы</small></div></div>
+      <div class="sw"><div class="chip" style="background:#C2C8BC">zone</div><div class="info"><code>#C2C8BC</code><small>полосы секций</small></div></div>
+      <div class="sw"><div class="chip" style="background:#B5C6D2">ice</div><div class="info"><code>#B5C6D2</code><small>холодная секция «Кадр»</small></div></div>
+      <div class="sw"><div class="chip" style="background:#FFFFFF">surface</div><div class="info"><code>#FFFFFF</code><small>карточки, поля, кнопки</small></div></div>
+      <div class="sw"><div class="chip" style="background:#0C0C0C;color:#D4D8CD">ink</div><div class="info"><code>#0C0C0C</code><small>текст, тёмные секции</small></div></div>
+      <div class="sw"><div class="chip" style="background:#AFB5AA">line</div><div class="info"><code>#AFB5AA</code><small>границы полей и меток</small></div></div>
+      <div class="sw"><div class="chip" style="background:#CCFF00;color:#0C0C0C">acid</div><div class="info"><code>#CCFF00</code><small>акцент, текст на нём #0C0C0C ≈15:1</small></div></div>
+      <div class="sw"><div class="chip" style="background:#B4E300;color:#0C0C0C">acid hover</div><div class="info"><code>#B4E300</code><small>hover акцента</small></div></div>
+      <div class="sw"><div class="chip" style="background:#C0281C;color:#fff">error</div><div class="info"><code>#C0281C</code><small>ошибка формы</small></div></div>
+    </div>
+    <p class="note" style="margin-top:24px">Контраст основного текста к фону ≈13:1 — выше минимума 4.5:1. Кислотный на бетоне даёт ≈1.2:1, поэтому им нельзя писать текст: только плашки, линии, выделение слова. Фон не белый: бетон #D4D8CD, полосы секций #C2C8BC, холодная «Кадр» #B5C6D2, белые только карточки и поля. Разделительных линий нет.</p>
+  </div>
+</section>
+
+<!-- 03 TYPE -->
+<section id="type">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Шрифт</h2>
+      <p>Три гарнитуры с кириллицей: Unbounded — плакат, Onest — чтение, Handjet — пиксельный акцент только в крупном кегле.</p>
+    </div>
+    <div class="type-row"><span class="t">H1 — 132 / 0.92 / 900</span><div class="t-h1">Сугроб<br>на районе</div></div>
+    <div class="type-row"><span class="t">H2 — 56 / 1.0 / 800</span><div class="t-h2">Новая коллекция</div></div>
+    <div class="type-row"><span class="t">H3 — 24 / 1.2 / 700</span><div class="t-h3">Куртка Oversize, чёрная</div></div>
+    <div class="type-row"><span class="t">Body L — 18 / 1.55</span><div class="t-body" style="font-size:18px">Тёплый слой на каждый день: плотный хлопок, свободный крой, карман под телефон. Носится поверх худи и не боится городской зимы.</div></div>
+    <div class="type-row"><span class="t">Body — 16 / 1.55</span><div class="t-body">Доставка по России 2–5 дней. Обмен и возврат 14 дней, если бирки на месте. Размерная сетка в карточке товара.</div></div>
+    <div class="type-row"><span class="t">Small — 14 / 1.45</span><div style="font-size:14px">Оплата картой или при получении. Курьер звонит за час.</div></div>
+    <div class="type-row"><span class="t">Label — 12 / 0.04em</span><div class="t-label">Новая коллекция, 12 позиций</div></div>
+    <div class="type-row"><span class="t">Accent — 96 / 0.95 / 700</span><div class="t-acc-lg">7 900 ₽</div></div>
+    <div class="type-row"><span class="t">Accent — 40 / 1.0 / 600</span><div class="t-acc-md">ДРОП 12.12</div></div>
+  </div>
+</section>
+
+<!-- 04 GRID -->
+<section id="grid">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Сетка и воздух</h2>
+      <p>12 колонок, контейнер 1640, поля 24. Ширина используется: узкая колонка по центру с пустотой по краям — ошибка.</p>
+    </div>
+    <div class="griddemo">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="metrics">
+      <div><b>1640</b><small>контейнер, px</small></div>
+      <div><b>24</b><small>поля и зазор, px</small></div>
+      <div><b>12</b><small>колонок</small></div>
+      <div><b>96–120</b><small>между секциями, px</small></div>
+      <div><b>4 / 8</b><small>шаг отступов, px</small></div>
+      <div><b>52–66</b><small>символов в строке</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 UI -->
+<section id="ui">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Кнопки, поля, метки</h2>
+      <p>Острые углы — язык уличной афиши. Скругления только у тегов. Все состояния показаны живьём.</p>
+    </div>
+
+    <h3 style="margin-bottom:12px">Кнопки</h3>
+    <p class="note" style="margin-bottom:28px">Пять форм под пять задач. Форма говорит, что произойдёт: штамп — главное действие, бирка — покупка, нашивка — второй путь, стрелка — переход, полоса — широкое действие.</p>
+
+    <div class="btn-gallery">
+      <div class="btn-cell">
+        <button class="btn btn-stamp">Смотреть коллекцию</button>
+        <span><b>Штамп.</b> Главное действие. Кислота, офсетная тень, вдавливается при нажатии.</span>
+      </div>
+      <div class="btn-cell">
+        <button class="btn btn-tag">В корзину</button>
+        <span><b>Бирка.</b> Покупка. Пробитое отверстие и срезанный угол — вещь, а не интерфейс.</span>
+      </div>
+      <div class="btn-cell">
+        <button class="btn btn-tag is-hover">В корзину</button>
+        <span><b>Бирка, hover.</b> Заливается кислотой, отверстие становится чёрным.</span>
+      </div>
+      <div class="btn-cell">
+        <button class="btn btn-patch">Смотреть лукбук</button>
+        <span><b>Нашивка.</b> Второй по важности путь. Прошитый контур вместо тени.</span>
+      </div>
+      <div class="btn-cell">
+        <button class="btn btn-arrow">Размеры</button>
+        <span><b>Стрелка.</b> Третичное действие. Без рамки, маркер под текстом, стрелка едет вправо.</span>
+      </div>
+      <div class="btn-cell wide">
+        <button class="btn btn-bar">Забрать в пункте выдачи — 12 адресов в городе</button>
+        <span><b>Полоса.</b> Широкое действие: доставка, дроп, распродажа. Текст слева, кислотный блок со стрелкой справа.</span>
+      </div>
+    </div>
+
+    <h4 style="margin:56px 0 20px">Состояния штампа</h4>
+    <div class="btn-states">
+      <div><button class="btn btn-stamp" style="pointer-events:none">Смотреть коллекцию</button><span>default</span></div>
+      <div><button class="btn btn-stamp is-hover" style="pointer-events:none">Смотреть коллекцию</button><span>hover</span></div>
+      <div><button class="btn btn-stamp focus" style="pointer-events:none">Смотреть коллекцию</button><span>focus-visible</span></div>
+      <div><button class="btn btn-stamp" style="pointer-events:none"><span class="spinner"></span>Добавляем</button><span>loading</span></div>
+      <div><button class="btn btn-stamp" disabled>Нет в наличии</button><span>disabled</span></div>
+    </div>
+
+    <h3 style="margin:64px 0 24px">Поля</h3>
+    <div class="fields">
+      <div class="field"><label for="e1">E-mail для дропа</label><input id="e1" placeholder="name@mail.ru"><div class="msg">Пишем один раз перед дропом, без спама.</div></div>
+      <div class="field err"><label for="e2">E-mail для дропа</label><input id="e2" value="name@"><div class="msg">Похоже, адрес неполный. Проверьте после @.</div></div>
+      <div class="field dis"><label for="e3">Промокод</label><input id="e3" value="SNEG-2026" disabled><div class="msg">Акция закончилась 01.12.</div></div>
+    </div>
+
+    <h3 style="margin:64px 0 24px">Метки</h3>
+    <div class="tags">
+      <span class="tag tag-acid">Новое</span>
+      <span class="tag">Худи</span>
+      <span class="tag">Оверсайз</span>
+      <span class="tag tag-ink">S / M / L</span>
+      <span class="tag">−20% до 12.12</span>
+    </div>
+  </div>
+</section>
+
+<!-- 05b ICONS -->
+<section id="icons">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Иконки</h2>
+      <p>Свой набор, не библиотека: сетка 24, штрих 2, квадратные концы, стыки острые. Иконка работает только вместе со словом — корзина, доставка, возврат, оплата. Цвет берёт от текста, заливка одна — чёрный квадрат 52 px.</p>
+    </div>
+
+    <div class="icon-grid">
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-bag"/></svg><code>i-bag</code></div><small>Корзина в шапке, «в корзину» в карточке</small></div>
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-parcel"/></svg><code>i-parcel</code></div><small>Доставка: посылка-куб</small></div>
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-return"/></svg><code>i-return</code></div><small>Обмен и возврат: вещь едет назад</small></div>
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-card"/></svg><code>i-card</code></div><small>Оплата картой</small></div>
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-bell"/></svg><code>i-bell</code></div><small>Напоминание о дропе</small></div>
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-snow-off"/></svg><code>i-snow-off</code></div><small>«0 снежинок» в манифесте</small></div>
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-tg"/></svg><code>i-tg</code></div><small>Telegram в подвале</small></div>
+      <div class="icon-cell"><div class="row"><svg class="ic"><use href="#i-vk"/></svg><code>i-vk</code></div><small>VK в подвале</small></div>
+    </div>
+
+    <h3 style="margin:56px 0 8px">Размер и цвет</h3>
+    <p class="note">Один штрих на все размеры: 24 px в интерфейсе, 20 в кнопке, 18 в строке подвала, 26 на чёрной плашке, 44 в крупной строке манифеста. Цвет — currentColor: ink на светлом, paper на тёмном, acid только в акцентной строке.</p>
+    <div class="icon-row">
+      <div class="icon-box"><svg class="ic" style="width:18px;height:18px"><use href="#i-bag"/></svg>18 px, подвал</div>
+      <div class="icon-box"><svg class="ic" style="width:20px;height:20px"><use href="#i-bag"/></svg>20 px, кнопка</div>
+      <div class="icon-box"><svg class="ic"><use href="#i-bag"/></svg>24 px, интерфейс</div>
+      <div class="icon-box on-ink"><svg class="ic" style="width:26px;height:26px"><use href="#i-parcel"/></svg>26 px, на чёрном</div>
+      <div class="icon-box on-acid"><svg class="ic" style="width:40px;height:40px"><use href="#i-snow-off"/></svg>40 px, акцент</div>
+    </div>
+
+    <h3 style="margin:56px 0 8px">В работе</h3>
+    <div class="btns">
+      <button class="btn btn-patch"><svg class="ic"><use href="#i-bag"/></svg>В корзину</button>
+      <button class="btn btn-bar" style="max-width:420px"><svg class="ic"><use href="#i-bell"/></svg>Напомнить о дропе</button>
+      <span class="svc-box" style="background:var(--ink);color:var(--paper);display:inline-grid;place-items:center;width:52px;height:52px"><svg class="ic" style="width:26px;height:26px"><use href="#i-card"/></svg></span>
+      <a href="#" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;text-decoration:none"><svg class="ic" style="width:18px;height:18px"><use href="#i-tg"/></svg>telegram</a>
+    </div>
+
+    <h3 style="margin:56px 0 20px">Правила</h3>
+    <div class="cols2">
+      <div>
+        <h3>Берём</h3>
+        <ul class="list">
+          <li>Сетка 24×24, штрих 2, квадратные концы и острые стыки</li>
+          <li>Иконка дублирует слово, а не заменяет его</li>
+          <li>Один стиль на весь сайт: только штрих, без заливок внутри</li>
+          <li>Чёрный квадрат 52 px как единственный «контейнер»</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Не берём</h3>
+        <ul class="list no">
+          <li>Скруглённые концы и мягкие «дружелюбные» иконки</li>
+          <li>Разные толщины штриха в одном наборе</li>
+          <li>Иконку-украшение над заголовком</li>
+          <li>Цветные иконки и градиентные заливки</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 CARDS -->
+<section id="photo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Кадр</h2>
+      <p>Пропорции 4:5 и 3:2, радиус 0, подпись с английским запросом. Пока фото нет — стоят заглушки, не иллюстрации.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="ph ph-45"><span>Фото 4:5</span></div>
+        <div class="body">
+          <div class="name">Куртка Oversize</div>
+          <div class="price">7 900 ₽</div>
+          <div class="meta">Чёрная, 3 цвета</div>
+          <div class="sizes"><span>S</span><span class="on">M</span><span>L</span><span>XL</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph ph-45"><span>Фото 4:5</span></div>
+        <div class="body">
+          <div class="name">Худи «Сугроб»</div>
+          <div class="price">5 400 ₽</div>
+          <div class="meta">Плотный хлопок 340 г</div>
+          <div class="sizes"><span>S</span><span>M</span><span class="on">L</span><span>XL</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="ph ph-45"><span>Фото 4:5</span></div>
+        <div class="body">
+          <div class="name">Шапка с биркой</div>
+          <div class="price">1 900 ₽</div>
+          <div class="meta">Чёрная / лайм</div>
+          <div class="sizes"><span>ONE SIZE</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="caption">Фото: модель в оверсайз-куртке у бетонной стены, жёсткий свет (<code>oversized puffer street style flash</code>)</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:48px">
+      <div><div class="ph ph-34"><span>Фото 3:4</span></div><p class="caption">Фото: деталь — манжета и шов крупно (<code>hoodie cuff detail macro</code>)</p></div>
+      <div><div class="ph ph-32"><span>Фото 3:2</span></div><p class="caption">Фото: улица зимой, снег и фонарь (<code>snowy city street night flash</code>)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPTIONS -->
+<section id="captions">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Подписи</h2>
+      <p>Одна и та же подпись в пяти вариантах. Серый убран: тишина держится на размере и весе, а не на цвете. Смотрим и выбираем один.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-opt">
+        <h4>Тихая</h4>
+        <p class="cap-a">Доставка по России 2–5 дней. Обмен и возврат 14 дней, если бирки на месте.</p>
+        <span class="cap-spec">15 px / 1.5 / 400 / ink</span>
+      </div>
+      <div class="cap-opt">
+        <h4>Плотная</h4>
+        <p class="cap-b">Доставка по России 2–5 дней. Обмен и возврат 14 дней, если бирки на месте.</p>
+        <span class="cap-spec">13 px / 1.4 / 500 / ink</span>
+      </div>
+      <div class="cap-opt">
+        <h4>Лид</h4>
+        <p class="cap-c">Доставка по России 2–5 дней. Обмен и возврат 14 дней.</p>
+        <span class="cap-spec">20 px / 1.4 / 400 / ink</span>
+      </div>
+      <div class="cap-opt">
+        <h4>Две части</h4>
+        <p class="cap-d"><b>Доставка 2–5 дней.</b> Обмен и возврат 14 дней, если бирки на месте.</p>
+        <span class="cap-spec">15 px / 600 + 400 / ink</span>
+      </div>
+      <div class="cap-opt">
+        <h4>Плашка</h4>
+        <p class="cap-e">Доставка 2–5 дней. Обмен и возврат 14 дней.</p>
+        <span class="cap-spec">13 px / acid / ink</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 DARK -->
+<section id="dark" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 style="color:var(--paper)">Тёмный блок</h2>
+      <p>Одна тёмная секция на страницу: манифест бренда. Ритм светлый кадр → чёрный текст → снова кадр.</p>
+    </div>
+    <p class="manifest">Не про моду. Про <mark>свой</mark> район и свой холод.</p>
+    <div class="btns" style="margin-top:40px">
+      <button class="btn btn-stamp">Смотреть коллекцию</button>
+      <button class="btn btn-arrow">О бренде</button>
+    </div>
+  </div>
+</section>
+
+<!-- 08 RULES -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Что берём и что нет</h2>
+      <p>Проверка перед макетом: если приём не объясняется одной фразой, его нет.</p>
+    </div>
+    <div class="cols2">
+      <div>
+        <h3>Берём</h3>
+        <ul class="list">
+          <li>Один жёсткий источник света в каждом кадре</li>
+          <li>Крупный заголовок, обрезанный по краю экрана</li>
+          <li>Чёрные секции как ритм, не как «тёмную тему»</li>
+          <li>Кислотный на одной кнопке или одном слове</li>
+          <li>Реальные цены, размеры и сроки доставки</li>
+          <li>Острые углы, сетка 12 колонок</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Не берём</h3>
+        <ul class="list no">
+          <li>Градиенты, mesh-шары, стекло и блюр</li>
+          <li>Бейджи-таблетки с иконкой над H1</li>
+          <li>«10 000+ клиентов» и фейковые отзывы</li>
+          <li>Подъём и scale карточек при наведении</li>
+          <li>Плашки «NEW / ХИТ» поверх фото</li>
+          <li>Бегущая строка с ✦ и неон на тёмном</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>
+    <span>SUGROB, страница стилей v1, 04.12.2026</span>
+    <span>Unbounded / Onest / Handjet, #CCFF00, сетка 1640 / 12 / 24</span>
+  </footer>
+</div>
+
+</body>
+</html>

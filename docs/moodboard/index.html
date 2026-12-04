@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUGROB — подбор фото</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#D4D8CD; --zone:#C2C8BC; --ice:#B5C6D2; --surface:#fff;
+    --ink:#0C0C0C; --line:#AFB5AA; --acid:#CCFF00;
+    --fd:"Unbounded",system-ui,sans-serif; --ft:"Onest",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--ft);font-size:16px;line-height:1.55}
+  .wrap{width:min(1640px,100% - 48px);margin-inline:auto;padding:56px 0 80px}
+  h1{font-family:var(--fd);font-weight:900;font-size:clamp(40px,4vw,72px);line-height:.95;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 16px}
+  .lead{max-width:62ch;margin:0 0 8px}
+  .note{max-width:70ch}
+  .meta{display:flex;gap:40px;flex-wrap:wrap;margin:24px 0 48px;font-size:13px}
+  .meta b{display:block;font-weight:600}
+  .grid{columns:3;column-gap:24px}
+  @media (max-width:1100px){.grid{columns:2}}
+  @media (max-width:700px){.grid{columns:1}}
+  .card{break-inside:avoid;margin:0 0 24px;background:var(--surface);display:flex;flex-direction:column}
+  .card img{display:block;width:100%;height:auto}
+  .card .body{padding:20px 20px 22px}
+  .num{display:inline-block;background:var(--acid);color:var(--ink);font-family:var(--fd);font-size:12px;font-weight:700;padding:3px 8px;margin-bottom:10px}
+  .card h2{font-family:var(--fd);font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.01em;margin:0 0 10px;line-height:1.15}
+  .card p{font-size:14px;line-height:1.45;margin:0 0 8px}
+  .card p b{font-weight:600}
+  .src{font-size:12px;margin-top:10px;word-break:break-all}
+  .src a{color:var(--ink)}
+  .foot{margin-top:40px;border-top:2px solid var(--ink);padding-top:20px;max-width:78ch;font-size:14px}
+  .sec{margin:80px 0 10px;font-family:var(--fd);font-size:clamp(28px,3vw,44px);font-weight:900;line-height:1;letter-spacing:-.02em;text-transform:uppercase}
+  .sec-lead{max-width:70ch;margin:0 0 32px}
+  .bgs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:1000px){.bgs{grid-template-columns:1fr}}
+  .bgcard{background:var(--surface)}
+  .bgimg{aspect-ratio:16/7;overflow:hidden;background:var(--zone)}
+  .bgimg img{display:block;width:100%;height:100%;object-fit:cover}
+  .bgcard .body{padding:20px 22px 22px}
+  .bgcard h2{font-family:var(--fd);font-size:16px;font-weight:700;text-transform:uppercase;margin:0 0 8px;line-height:1.15}
+  .bgcard p{font-size:14px;line-height:1.45;margin:0 0 8px}
+  .cut{list-style:none;padding:0;margin:0 0 28px;max-width:82ch}
+  .cut li{margin:0 0 14px;padding-left:20px;position:relative;font-size:15px;line-height:1.5}
+  .cut li::before{content:"";position:absolute;left:0;top:9px;width:10px;height:10px;background:var(--acid);border:2px solid var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Подбор фото</h1>
+  <p class="lead">Десять кадров под лендинг SUGROB и шесть фонов на полную ширину: первый экран, полоса дропа, тёмный блок, цитата, коллекция, лукбук. Источник — Pinterest, поиск по запросам из <code>ПИНТЕРЕСТ.md</code>.</p>
+  <p class="note">Берём приём: свет, кадр, плотность, взгляд. Не берём чужую вёрстку и не выдаём эти снимки за собственную съёмку бренда.</p>
+
+  <div class="meta">
+    <div><b>Палитра кадра</b>бетон · холодный синий · кислота</div>
+    <div><b>Свет</b>один источник, жёсткий</div>
+    <div><b>Люди</b>не смотрят в камеру</div>
+    <div><b>Среда</b>улица, снег, бетон</div>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <img src="01-hero-street.jpg" alt="Женщина идёт по заснеженной улице">
+      <div class="body">
+        <span class="num">01</span>
+        <h2>Первый экран</h2>
+        <p><b>Берём:</b> широкий шаг, движение, кожа и деним, город с табло и ограждениями, взгляд мимо камеры. Кадр сразу говорит «улица».</p>
+        <p><b>Не берём:</b> красная кепка и красные табло — второй акцент; кадрировать или приглушить красный.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/906982812467623411/">pinterest.com/pin/906982812467623411</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="02-jacket-puffer.jpg" alt="Пуховик на улице, стоп-знак">
+      <div class="body">
+        <span class="num">02</span>
+        <h2>Куртка Oversize</h2>
+        <p><b>Берём:</b> объём, низкий горизонт, уличный фон, зелёное граффити рядом с кислотой. Вещь читается целиком.</p>
+        <p><b>Не берём:</b> красный стоп-знак — кадрировать, иначе он спорит с палитрой.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/169096161005552462/">pinterest.com/pin/169096161005552462</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="03-hoodie-beanie.jpg" alt="Чёрная шапка и серое худи">
+      <div class="body">
+        <span class="num">03</span>
+        <h2>Худи «Сугроб»</h2>
+        <p><b>Берём:</b> худи и шапка читаются вместе, руки держат капюшон, спокойный серый фон, фактура вязки.</p>
+        <p><b>Не берём:</b> взгляд в камеру — для карточки товара ок, для первого экрана нет.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/1128292512927255067/">pinterest.com/pin/1128292512927255067</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="04-beanie.jpg" alt="Бордовая вязаная шапка, профиль">
+      <div class="body">
+        <span class="num">04</span>
+        <h2>Шапка с биркой</h2>
+        <p><b>Берём:</b> крупная вязка, взгляд через плечо, снежинка из страз — готовая «бирка» на шапке. Цвет работает вторым акцентом после кислоты.</p>
+        <p><b>Не берём:</b> тёплый бежевый фон — на бетоне будет грязно, нужен холодный или ч/б.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/4603312269904647488/">pinterest.com/pin/4603312269904647488</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="05-detail-knit.jpg" alt="Кремовая вязаная балаклава с узором">
+      <div class="body">
+        <span class="num">05</span>
+        <h2>Деталь: снежный узор</h2>
+        <p><b>Берём:</b> фактура вязки крупно, снежинки, закрытое лицо — буквальный «сугроб».</p>
+        <p><b>Не берём:</b> кадр слишком «уютный», без улицы. Годится только как деталь.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/305541155995246923/">pinterest.com/pin/305541155995246923</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="06-city-night.jpg" alt="Заснеженная улица вечером, фонари">
+      <div class="body">
+        <span class="num">06</span>
+        <h2>Среда, широкий кадр</h2>
+        <p><b>Берём:</b> фонари, мокрый асфальт, глубина, человек в пальто. Снег идёт — фактура зимы без открытки.</p>
+        <p><b>Не берём:</b> тёплый жёлтый свет — охладить в редакторе, иначе выпадает из палитры.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/921126930060954232/">pinterest.com/pin/921126930060954232</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="07-wall-light.jpg" alt="Модель у синей бетонной стены, диагональ света">
+      <div class="body">
+        <span class="num">07</span>
+        <h2>Стена и свет</h2>
+        <p><b>Берём:</b> жёсткая диагональ света, синий бетон совпадает с <code>ice</code>, тень работает как графика.</p>
+        <p><b>Не берём:</b> костюм — это не стритвир. Кадр про свет, не про одежду.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/1085789791439054853/">pinterest.com/pin/1085789791439054853</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="08-cold-mask.jpg" alt="Балаклава и лёд, холодный синий">
+      <div class="body">
+        <span class="num">08</span>
+        <h2>Холод</h2>
+        <p><b>Берём:</b> цвет <code>ice</code>, закрытое лицо, лёд. Прямой образ «сугроба» без снежинок и декораций.</p>
+        <p><b>Не берём:</b> уходит в постапокалипсис — держать как один кадр, не как тему.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/1106196727219624728/">pinterest.com/pin/1106196727219624728</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="09-snow-portrait.jpg" alt="Женщина в снегу, крупный портрет">
+      <div class="body">
+        <span class="num">09</span>
+        <h2>Портрет</h2>
+        <p><b>Берём:</b> снег на волосах, взгляд вверх, живая зима без студии.</p>
+        <p><b>Не берём:</b> глянцевую ретушь — для бренда оставить кожу и снег как есть.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/807411039491306435/">pinterest.com/pin/807411039491306435</a></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="10-knit-hood.jpg" alt="Коричневый вязаный капюшон на белом фоне">
+      <div class="body">
+        <span class="num">10</span>
+        <h2>Товар: вязаный капюшон</h2>
+        <p><b>Берём:</b> вещь целиком, фактура, посадка. Такой кадр можно ставить в карточку без среды.</p>
+        <p><b>Не берём:</b> белый каталожный фон как среду — только как товарный кадр.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/4590927370977298304/">pinterest.com/pin/4590927370977298304</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="sec">Фоны на весь экран</h2>
+  <p class="sec-lead">Шесть кадров под полную ширину: тёмный блок, полоса дропа, цитата, лукбук. Это не карточки товара — здесь работает атмосфера, поэтому фон не удаляем: он и есть содержание. Проверял каждый на две вещи — выдержит ли затемнение под белый текст и не рассыплется ли при растяжке на 1920 px.</p>
+
+  <div class="bgs">
+    <article class="bgcard">
+      <div class="bgimg"><img src="bg-01-snow-street.jpg" alt="Заснеженная улица Нью-Йорка ночью, огни"></div>
+      <div class="body">
+        <h2>bg-01 · Тёмный блок</h2>
+        <p><b>Куда:</b> секция «Манифест» под первым экраном, текст белым.</p>
+        <p><b>Что делаем:</b> затемнить до 55–60%, чтобы текст держал контраст. Кадр широкий, 16:9 — тянется без потерь.</p>
+        <p><b>Фон:</b> оставляем. Удаление фона убило бы смысл.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/1101482021419612362/">pinterest.com/pin/1101482021419612362</a></div>
+      </div>
+    </article>
+
+    <article class="bgcard">
+      <div class="bgimg"><img src="bg-02-night-avenue.jpg" alt="Ночная заснеженная авеню, фонари"></div>
+      <div class="body">
+        <h2>bg-02 · Полоса дропа</h2>
+        <p><b>Куда:</b> узкая полоса 360–420 px с датой дропа и таймером.</p>
+        <p><b>Что делаем:</b> кроп в горизонталь, убрать тёплый жёлтый в сторону холодного — иначе спорит с <code>ice</code>.</p>
+        <p><b>Фон:</b> оставляем.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/633529872567170962/">pinterest.com/pin/633529872567170962</a></div>
+      </div>
+    </article>
+
+    <article class="bgcard">
+      <div class="bgimg"><img src="bg-03-night-road.jpg" alt="Мокрая ночная дорога, отражения, снег"></div>
+      <div class="body">
+        <h2>bg-03 · Цитата</h2>
+        <p><b>Куда:</b> секция-цитата крупным Handjet поверх кадра, по центру.</p>
+        <p><b>Что делаем:</b> лёгкое затемнение по краям, центр оставить читаемым. Кадр спокойный — тексту не мешает.</p>
+        <p><b>Фон:</b> оставляем.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/1019291328177009112/">pinterest.com/pin/1019291328177009112</a></div>
+      </div>
+    </article>
+
+    <article class="bgcard">
+      <div class="bgimg"><img src="bg-04-blizzard.jpg" alt="Метель, снег крупными хлопьями"></div>
+      <div class="body">
+        <h2>bg-04 · Переход между коллекциями</h2>
+        <p><b>Куда:</b> разделитель-полоса на всю ширину, высота 100–140 px.</p>
+        <p><b>Что делаем:</b> кадр вертикальный (1002×1877) — режем центральную горизонтальную полосу, иначе потеряем половину качества. Так работает как текстура, а не как фото.</p>
+        <p><b>Фон:</b> оставляем.</p>
+        <div class="src">поиск: blizzard street photography wallpaper</div>
+      </div>
+    </article>
+
+    <article class="bgcard">
+      <div class="bgimg"><img src="bg-05-concrete-wall.jpg" alt="Серая бетонная стена, фактура"></div>
+      <div class="body">
+        <h2>bg-05 · Лукбук / подложка</h2>
+        <p><b>Куда:</b> фон секции «Кадр» вместо плоского <code>ice</code> — снимки лягут поверх стены.</p>
+        <p><b>Что делаем:</b> это ровная фактура, а не сцена: тонирую в холод, кладу на 18–22% поверх <code>ice</code>. Плитка бесшовная, тянется на любую высоту без мыла.</p>
+        <p><b>Фон:</b> оставляем, но сильно гасим — это подложка, не герой.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/789818853431982404/">pinterest.com/pin/789818853431982404</a></div>
+      </div>
+    </article>
+
+    <article class="bgcard">
+      <div class="bgimg"><img src="bg-06-crowd.jpg" alt="Толпа на улице зимой, вид сверху"></div>
+      <div class="body">
+        <h2>bg-06 · Финал / подвал</h2>
+        <p><b>Куда:</b> последний экран с подпиской и логотипом на всю ширину.</p>
+        <p><b>Что делаем:</b> ч/б, затемнение снизу под форму e-mail. Толпа = «много людей в одном», подходит к финалу.</p>
+        <p><b>Фон:</b> оставляем.</p>
+        <div class="src"><a href="https://ru.pinterest.com/pin/678214025184988489/">pinterest.com/pin/678214025184988489</a></div>
+      </div>
+    </article>
+  </div>
+
+  <h2 class="sec">Где фон надо убрать</h2>
+  <p class="sec-lead">Три кадра — товарные: их нельзя ставить в карточку с чужим фоном, иначе видно, что это не наша съёмка. Здесь нужен вырез.</p>
+  <ul class="cut">
+    <li><b>03-hoodie-beanie.jpg</b> — серый студийный фон. Вырезать по контуру, посадить на <code>paper</code> или <code>surface</code>. Волосы и ворс худи — самый сложный край, делаю с запасом 2 px.</li>
+    <li><b>04-beanie.jpg</b> — фон нейтральный, но тёплый; на бетоне даст грязь. Вырезать шапку, оставить тень-контакт.</li>
+    <li><b>10-knit-hood.jpg</b> — белый каталожный фон. Вырезать, иначе спорит с белыми карточками. Трикотаж по краю — работаю маской, не волшебной палочкой.</li>
+    <li><b>02-jacket-puffer.jpg</b> — фон оставляем: улица и граффити работают. Только кадрировать стоп-знак.</li>
+  </ul>
+  <p class="sec-lead"><b>Вопрос:</b> 03, 04, 10 вырезаю под чистый товар — или оставляем как есть, в среде, и тогда карточки коллекции делаем «в жизни», без каталожной чистоты? Второй вариант честнее для стритвира, но тогда на странице не будет ни одного товара на нейтральном фоне.</p>
+
+  <p class="foot"><b>Про права.</b> Это референсы для портфолио, не лицензия. Если лендинг пойдёт в публикацию или клиенту — нужна своя съёмка либо покупка прав у авторов. Для макета оставляем ссылки на пины рядом с файлами.</p>
+</div>
+</body>
+</html>
